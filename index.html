@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Қысқаша көбейту формулалары | Алгебра 7</title>
+<style>
+:root{
+--dark:#22324a;--paper:#f5f7f9;--accent:#20c5d8;--ok:#87c98a;--bad:#e89a9a;
+}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:var(--paper);color:#222}
+header,footer{background:var(--dark);color:#fff;padding:20px}
+nav{position:sticky;top:0;background:#fff;padding:10px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #ddd}
+button{padding:8px 12px;border:none;border-radius:8px;background:var(--accent);cursor:pointer}
+main{padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card,aside,.example,.task{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.tag{display:inline-block;background:var(--accent);padding:4px 8px;border-radius:999px;color:#fff;margin:2px}
+.feedback{display:none;margin-top:8px;padding:8px;border-radius:8px}
+svg{max-width:100%}
+@media print{
+nav,.controls,.check-btn,input,button{display:none!important}
+*{background:#fff!important;color:#000!important;box-shadow:none!important}
+}
+</style>
+</head>
+<body>
+<header><h1 id="title">Қысқаша көбейту формулалары</h1><p>Алгебра • 7 сынып</p></header>
+
+<nav>
+<button onclick="setLang('kk')">🇰🇿 Қазақша</button>
+<button onclick="setLang('ru')">🇷🇺 Русский</button>
+<button onclick="window.print()">Скачать PDF</button>
+</nav>
+
+<main>
+<section class="card">
+<h2 id="introH">Кіріспе</h2>
+<p id="introText"></p>
+<div>
+<span class="tag">Есептеу</span>
+<span class="tag">Геометрия</span>
+<span class="tag">Теңдеулер</span>
+</div>
+</section>
+
+<section>
+<h2 id="theoryH">Теория</h2>
+<div class="grid">
+<article class="card">
+<math><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup>
+<mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></math>
+</article>
+<article class="card">
+<math><msup><mrow><mo>(</mo><mi>a</mi><mo>-</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup>
+<mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>-</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></math>
+</article>
+<article class="card">
+<math><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>(</mo><mi>a</mi><mo>-</mo><mi>b</mi><mo>)</mo></mrow>
+<mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>-</mo><msup><mi>b</mi><mn>2</mn></msup></math>
+</article>
+</div>
+</section>
+
+<section class="card">
+<h2 id="labH">Интерактивті зертхана</h2>
+<div class="controls">
+a=<input type="range" min="1" max="10" value="4" id="a">
+b=<input type="range" min="1" max="10" value="2" id="b">
+</div>
+<p id="formulaView"></p>
+<svg id="viz" width="400" height="180"></svg>
+</section>
+
+<section>
+<h2 id="exH">Мысалдар</h2>
+<div class="example"><ins>(x+3)²</ins>=x²+6x+9</div>
+<div class="example"><ins>(2a-b)(2a+b)</ins>=4a²-b²</div>
+</section>
+
+<section>
+<h2 id="trH">Тренажер (10 тапсырма)</h2>
+<div id="tasks"></div>
+</section>
+
+<aside>
+<h3 id="tipsH">Лайфхактар</h3>
+<ul id="tips"></ul>
+</aside>
+
+<section class="card">
+<h2 id="sumH">Қорытынды</h2>
+<p id="sumText"></p>
+</section>
+</main>
+
+<footer>Interactive Algebra Guide • Single HTML</footer>
+
+<script>
+const tr={
+kk:{
+intro:"Қысқаша көбейту формулалары есептеуді тездетеді және күрделі өрнектерді ықшамдайды.",
+tips:["2ab мүшесінің таңбасына мұқият бол.","Квадрат айырмасы мен квадрат қосындысын шатастырма.","Формуланы жаттамай, құрылымын түсін."],
+sum:"Негізгі үш формуланы білу көптеген есептерді тез шығаруға мүмкіндік береді."
+},
+ru:{
+intro:"Формулы сокращенного умножения помогают быстро вычислять и упрощать выражения.",
+tips:["Следите за знаком члена 2ab.","Не путайте разность квадратов и квадрат суммы.","Понимайте структуру формулы, а не только заучивайте."],
+sum:"Знание основных формул позволяет решать множество задач значительно быстрее."
+}
+};
+let lang='kk';
+
+function setLang(l){
+lang=l;
+document.getElementById('introText').textContent=tr[l].intro;
+document.getElementById('tips').innerHTML=tr[l].tips.map(x=>'<li>'+x+'</li>').join('');
+document.getElementById('sumText').textContent=tr[l].sum;
+}
+setLang('kk');
+
+function draw(){
+const a=+document.getElementById('a').value;
+const b=+document.getElementById('b').value;
+document.getElementById('formulaView').textContent=
+`(a+b)² = (${a}+${b})² = ${(a+b)**2}`;
+const s=document.getElementById('viz');
+s.innerHTML=`<rect x="20" y="20" width="${a*10}" height="${a*10}" fill="#20c5d8"/>
+<rect x="${20+a*10}" y="20" width="${b*10}" height="${a*10}" fill="#87c98a"/>
+<rect x="20" y="${20+a*10}" width="${a*10}" height="${b*10}" fill="#87c98a"/>
+<rect x="${20+a*10}" y="${20+a*10}" width="${b*10}" height="${b*10}" fill="#e89a9a"/>`;
+}
+a.oninput=draw;b.oninput=draw;draw();
+
+const q=[
+["(a+b)^2 формуласында ортаңғы мүше?","2ab"],
+["(a-b)^2 формуласындағы соңғы мүше?","b^2"],
+["(a+b)(a-b) нәтижесі?","a^2-b^2"],
+["(x+1)^2 ашылуының тұрақты мүшесі?","1"],
+["(y-2)^2 формуласындағы соңғы сан?","4"],
+["(m+n)^2 бірінші мүше?","m^2"],
+["(3+a)(3-a) тұрақты бөлігі?","9"],
+["(t+5)^2 ішіндегі 2ab коэффициенті?","10"],
+["(p-q)^2 ортаңғы таңба?","-"],
+["Қысқаша көбейту формуласының саны (осы гидте)?","3"]
+];
+const ans=["2ab","b^2","a^2-b^2","1","4","m^2","9","10","-","3"];
+let html="";
+q.forEach((x,i)=>{
+html+=`<div class='task'><p>${i+1}. ${x[0]}</p>
+<input id='i${i}' type='text'>
+<button class='check-btn' onclick='chk(${i})'>Проверить</button>
+<div class='feedback' id='f${i}'></div></div>`;
+});
+document.getElementById('tasks').innerHTML=html;
+
+function norm(s){return s.toLowerCase().replace(/\s+/g,'');}
+function chk(i){
+const ok=norm(document.getElementById('i'+i).value)===norm(ans[i]);
+const f=document.getElementById('f'+i);
+f.style.display='block';
+f.style.background=ok?'#87c98a':'#e89a9a';
+f.textContent=ok?'Дұрыс / Верно':'Қате / Неверно';
+}
+</script>
+</body>
+</html>
